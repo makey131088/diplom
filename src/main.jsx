@@ -5,16 +5,19 @@ import './index.css'
 import App from './App.jsx'
 import { CartProvider } from './context/CartContext.jsx'
 import { FavoritesProvider } from './context/FavoritesContext.jsx'
+import { ThemeProvider } from './context/ThemeContext.jsx'
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <CartProvider>
-        <FavoritesProvider>
-          <App />
-        </FavoritesProvider>
-      </CartProvider>
+      <ThemeProvider>
+        <CartProvider>
+          <FavoritesProvider>
+            <App />
+          </FavoritesProvider>
+        </CartProvider>
+      </ThemeProvider>
     </BrowserRouter>
   </StrictMode>,
 )

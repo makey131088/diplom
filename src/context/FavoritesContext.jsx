@@ -3,13 +3,11 @@ import React, { createContext, useState, useEffect, useContext } from "react";
 const FavoritesContext = createContext();
 
 export function FavoritesProvider({ children }) {
-  // Загружаем избранное из памяти браузера
     const [favoriteItems, setFavoriteItems] = useState(() => {
         const saved = localStorage.getItem("snowshop_favorites");
         return saved ? JSON.parse(saved) : [];
     });
 
-  // Сохраняем при каждом изменении
     useEffect(() => {
         localStorage.setItem("snowshop_favorites", JSON.stringify(favoriteItems));
     }, 
@@ -25,7 +23,6 @@ export function FavoritesProvider({ children }) {
         });
     };
 
-  // Проверка, находится ли товар уже в избранном (чтобы закрасить сердечко)
     const isFavorite = (id) => {
         return favoriteItems.some((item) => item.id === id);
     };

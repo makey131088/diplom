@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
+import { useTheme } from "../../context/ThemeContext";
 
 function Header() {
     const { totalCount } = useCart();
+    const { theme, toggleTheme } = useTheme();
     const [searchQuery, setSearchQuery] = useState("");
     const navigate = useNavigate();
 
@@ -43,6 +45,23 @@ function Header() {
                             </button>
                         </form>
                     </search>
+                </li>
+                <li>
+                    <button 
+                        type="button"
+                        onClick={toggleTheme}
+                        className="header-button theme-btn"
+                        title={theme === 'dark' ? 'Включить светлую тему' : 'Включить темную тему'}
+                        aria-label="Переключить тему"
+                        >
+                            <img
+                                src={theme === 'dark' ? '/images/sun.png' : '/images/moon.png'}
+                                alt=""
+                                aria-hidden="true"
+                                width={40}
+                                height={40}
+                            />
+                    </button>
                 </li>
                 <li>
                     <Link to='/favorites' className="header-button" title="Избранное">

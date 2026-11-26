@@ -329,7 +329,6 @@ export const products = [
 
 products.forEach((product) => {
     if (product.id === 4) {
-        // Для детской модели CAPITA JESS KIMURA MINI
         product.sizes = ["120", "125", "130", "135"];
     } else if (product.category === "snowboards") {
         product.sizes = ["152", "154", "156", "158", "158W"];

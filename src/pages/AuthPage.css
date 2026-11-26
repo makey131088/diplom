@@ -6,11 +6,12 @@
 }
 
 .auth-card {
-    background: #ffffff;
+    background: var(--bg-surface);
     border-radius: 12px;
     padding: 36px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: var(--shadow-lg);
     box-sizing: border-box;
+    transition: background-color 0.25s ease;
 }
 
 .auth-form {
@@ -28,27 +29,29 @@
 .auth-label {
     font-size: 14px;
     font-weight: 600;
-    color: #2d3748;
+    color: var(--text-heading);
 }
 
 .auth-input {
     padding: 12px 14px;
-    border: 1.5px solid #e2e8f0;
+    border: 1.5px solid var(--border-color);
+    background-color: var(--bg-subtle);
     border-radius: 8px;
     font-size: 15px;
-    color: #2d3748;
+    color: var(--text-heading);
     outline: none;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.25s ease;
 }
 
 .auth-input:focus {
-    border-color: #6e99f0;
+    border-color: var(--accent-blue);
 }
 
+
 .auth-error {
-    background-color: #fff5f5;
-    color: #c53030;
-    border: 1px solid #feb2b2;
+    background-color: rgba(197, 48, 48, 0.12);
+    color: #f56565;
+    border: 1px solid rgba(254, 178, 178, 0.4);
     border-radius: 8px;
     padding: 10px 14px;
     font-size: 14px;
@@ -56,9 +59,9 @@
 }
 
 .auth-success {
-    background-color: #f0fff4;
-    color: #2f855a;
-    border: 1px solid #9ae6b4;
+    background-color: rgba(47, 133, 90, 0.12);
+    color: #48bb78;
+    border: 1px solid rgba(154, 230, 180, 0.4);
     border-radius: 8px;
     padding: 10px 14px;
     font-size: 14px;
@@ -66,7 +69,7 @@
 }
 
 .auth-submit-btn {
-    background: #6e99f0;
+    background: var(--accent-blue);
     color: #ffffff;
     border: none;
     border-radius: 8px;
@@ -81,19 +84,19 @@
 }
 
 .auth-submit-btn:hover {
-    background: #000000;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: var(--btn-hover-bg);
+    box-shadow: var(--shadow-md);
 }
 
 .auth-switch-text {
     text-align: center;
     margin: 20px 0 0 0;
     font-size: 14px;
-    color: #718096;
+    color: var(--text-muted);
 }
 
 .auth-switch-link {
-    color: #6e99f0;
+    color: var(--accent-blue);
     font-weight: 600;
     text-decoration: none;
 }
