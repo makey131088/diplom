@@ -1,19 +1,24 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useCart } from "../context/CartContext";
 
 function CartPage() {
+    const { t, i18n } = useTranslation();
     const { cartItems, updateQuantity, removeFromCart, totalPrice } = useCart();
+    const lang = i18n.language?.startsWith("en") ? "en" : "ru";
 
     return (
         <div className="cart-page">
-            <h1 className="popular-products-title">Ваша корзина</h1>
+            <h1 className="popular-products-title">{t("cart.title")}</h1>
 
             {cartItems.length === 0 ? (
                 <div className="cart-container">
-                    <p className="cart-empty-text">В корзине пока нет товаров</p>
+                    <p className="cart-empty-text">{t("cart.emptyTitle")}</p>
                     <p className="cart-empty-subtext">
-                        Перейдите в <Link to="/catalog" className="cart-empty-link">каталог</Link>, чтобы выбрать сноуборд или крепления.
+                        {t("cart.emptySubtextBefore")}
+                        <Link to="/catalog" className="cart-empty-link">{t("cart.emptyLink")}</Link>
+                        {t("cart.emptySubtextAfter")}
                     </p>
                 </div>
             ) : (
@@ -22,17 +27,18 @@ function CartPage() {
                         {cartItems.map((item) => {
                             const itemKey = item.cartItemId || item.id;
                             const isSnowboardSize = item.size && /^\d/.test(String(item.size));
+                            const displayTitle = typeof item.title === "object" ? item.title[lang] : item.title;
 
                             return (
                                 <div key={itemKey} className="cart-item">
-                                    <img src={item.image} alt={item.title} className="cart-item-img" />
+                                    <img src={item.image} alt={displayTitle} className="cart-item-img" />
                                     
                                     <div className="cart-item-info">
                                         {item.brand && <p className="cart-item-brand">{item.brand}</p>}
-                                        <h3 className="cart-item-title">{item.title}</h3>
+                                        <h3 className="cart-item-title">{displayTitle}</h3>
                                         {item.size && (
-                                            <p className="cart-item-size" style={{ fontSize: "14px", color: "#718096", margin: "4px 0" }}>
-                                                {isSnowboardSize ? "Ростовка" : "Размер"}: <strong>{item.size}</strong>
+                                            <p className="cart-item-size">
+                                                {isSnowboardSize ? t("cart.length") : t("cart.size")}: <strong>{item.size}</strong>
                                             </p>
                                         )}
                                         <p className="cart-item-price">{item.price.toLocaleString("ru-RU")} ₽</p>
@@ -62,7 +68,7 @@ function CartPage() {
                                         className="cart-remove-btn" 
                                         onClick={() => removeFromCart(itemKey)}
                                     >
-                                        Удалить
+                                        {t("cart.remove")}
                                     </button>
                                 </div>
                             );
@@ -71,13 +77,13 @@ function CartPage() {
 
                     <div className="cart-summary">
                         <h2 className="cart-total-price">
-                            Итого: <span>{totalPrice.toLocaleString("ru-RU")} ₽</span>
+                            {t("cart.total")} <span>{totalPrice.toLocaleString("ru-RU")} ₽</span>
                         </h2>
                         <button 
                             className="add-to-cart-btn cart-checkout-btn" 
-                            onClick={() => alert("Заказ успешно оформлен!")}
+                            onClick={() => alert(t("cart.orderSuccess"))}
                         >
-                            Оформить заказ
+                            {t("cart.checkout")}
                         </button>
                     </div>
                 </div>

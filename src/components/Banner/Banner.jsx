@@ -1,4 +1,8 @@
+import { useTranslation } from "react-i18next";
+
 function Banner() {
+    const { t } = useTranslation();
+    
     return (
         <section className="banner">
             <div className="info">
@@ -9,18 +13,18 @@ function Banner() {
                         <span className="brand-union">UNION</span>
                     </div>
                 <h1 className="title">
-                    Специализируемся на сноубордах <br />
-                    Capita и креплениях Union
+                    {t("banner.titleLine1")} <br />
+                    {t("banner.Line2")}
                 </h1>
 
                 <ul className="features">
                     <li>
                         <img src="/images/shield.png" alt="" aria-hidden="true" />
-                        <span>Оригинальное оборудование</span>
+                        <span>{("banner.feature1")}"</span>
                     </li>
                     <li>
                         <img src="/images/truck.png" alt="" aria-hidden="true" />
-                        <span>Доставка по России</span>
+                        <span>{("banner.feature2")}</span>
                     </li>
                 </ul>
             </div>

@@ -1,0 +1,106 @@
+{
+    "header": {
+        "searchPlaceholder": "Поиск...",
+        "searchAria": "Найти",
+        "favoritesTitle": "Избранное",
+        "loginTitle": "Вход/Зарегистрироваться",
+        "cartTitle": "Корзина",
+        "switchLang": "Switch to English",
+        "themeToLight": "Включить светлую тему",
+        "themeToDark": "Включить темную тему"
+    },
+    
+    "banner": {
+        "titleLine1": "Специализируемся на сноубордах",
+        "titleLine2": "Capita и креплениях Union",
+        "feature1": "Оригинальное оборудование",
+        "feature2": "Доставка по России"
+    },
+    
+    "home": {
+        "snowboardsTitle": "Сноуборды",
+        "snowboardsTextLine1": "Лучшие модели",
+        "snowboardsTextLine2": "для каждого стиля катания",
+        "bindingsTitle": "Крепления",
+        "bindingsTextLine1": "Надежность и контроль",
+        "bindingsTextLine2": "в каждом спуске",
+        "popularTitle": "Популярные товары"
+    },
+    
+    "catalog": {
+        "title": "Каталог товаров",
+        "searchResults": "Результаты поиска: «{{query}}»",
+        "nothingFound": "По вашему запросу ничего не найдено.",
+        "snowboardsPageTitle": "Сноуборды",
+        "bindingsPageTitle": "Крепления"
+    },
+    
+    "product": {
+        "addToCart": "В корзину",
+        "added": "Добавлено",
+        "addToFavorites": "Добавить в избранное",
+        "removeFromFavorites": "Убрать из избранного",
+        "inFavorites": "В избранном",
+        "toFavorites": "В избранное",
+        "notFound": "Товар не найден",
+        "backToCatalog": "Вернуться в каталог",
+        "catalog": "Каталог",
+        "snowboards": "Сноуборды",
+        "bindings": "Крепления",
+        "category": "Категория",
+        "brand": "Бренд",
+        "sku": "Артикул",
+        "lengthCm": "Ростовка (см)",
+        "size": "Размер",
+        "about": "О товаре",
+        "specs": "Характеристики"
+    },
+    
+    "cart": {
+        "title": "Ваша корзина",
+        "emptyTitle": "В корзине пока нет товаров",
+        "emptySubtextBefore": "Перейдите в ",
+        "emptyLink": "каталог",
+        "emptySubtextAfter": ", чтобы выбрать сноуборд или крепления.",
+        "length": "Ростовка",
+        "size": "Размер",
+        "remove": "Удалить",
+        "total": "Итого:",
+        "checkout": "Оформить заказ",
+        "orderSuccess": "Заказ успешно оформлен!"
+    },
+    
+    "favorites": {
+        "title": "Избранные товары",
+        "titleWithCount": "Избранные товары ({{count}})",
+        "emptyTitle": "Список избранного пуст",
+        "emptySubtext": "Добавляйте товары в избранное, чтобы не потерять их.",
+        "goToCatalog": "Перейти в каталог",
+        "remove": "Удалить из избранного"
+    },
+    
+    "auth": {
+        "loginTitle": "Вход в личный кабинет",
+        "registerTitle": "Регистрация",
+        "nameLabel": "Имя",
+        "namePlaceholder": "Ваше имя",
+        "emailLabel": "Email",
+        "emailPlaceholder": "example@mail.ru",
+        "passwordLabel": "Пароль",
+        "passwordPlaceholder": "Введите пароль",
+        "confirmPasswordLabel": "Повторите пароль",
+        "confirmPasswordPlaceholder": "Повторите пароль",
+        "loginSubmit": "Войти",
+        "registerSubmit": "Зарегистрироваться",
+        "noAccount": "Ещё нет аккаунта?",
+        "registerLink": "Зарегистрироваться",
+        "hasAccount": "Уже есть аккаунт?",
+        "loginLink": "Войти",
+        "errorEmpty": "Пожалуйста, заполните все поля.",
+        "errorEmail": "Введите корректный адрес электронной почты.",
+        "errorPasswordLength": "Пароль должен содержать минимум 6 символов.",
+        "errorPasswordMatch": "Пароли не совпадают.",
+        "loginSuccess": "Успешно",
+        "registerSuccess": "Вы зарегистрированы!"
+    }
+}

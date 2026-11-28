@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { products } from "../../data/products";
 import { useCart } from "../../context/CartContext";
 import { useFavorites } from "../../context/FavoritesContext";
@@ -7,6 +8,7 @@ import "./ProductPage.css";
 
 function ProductPage() {
     const { id } = useParams();
+    const { t, i18n } = useTranslation();
 
     const product = products.find((item) => String(item.id) === id);
 
@@ -23,15 +25,19 @@ function ProductPage() {
         }
     }, [product]);
 
-
     if (!product) {
         return (
             <div className="product-page">
-                <h2>Товар не найден</h2>
-                <Link to="/catalog">Вернуться в каталог</Link>
+                <h2>{t("product.notFound")}</h2>
+                <Link to="/catalog">{t("product.backToCatalog")}</Link>
             </div>
         );
     }
+
+    const lang = i18n.language?.startsWith("en") ? "en" : "ru";
+    const displayTitle = typeof product.title === "object" ? product.title[lang] : product.title;
+    const displayDescription = typeof product.description === "object" ? product.description[lang] : product.description;
+    const displaySpecs = product.specs && !Array.isArray(product.specs) ? product.specs[lang] : product.specs;
 
     const favorite = isFavorite(product.id);
 
@@ -58,37 +64,38 @@ function ProductPage() {
         });
     };
 
-    const categoryName = product.category === "snowboards" ? "Сноуборды" : "Крепления";
+    const categoryName = product.category === "snowboards" ? t("product.snowboards") : t("product.bindings");
     const categoryLink = product.category === "snowboards" ? "/snowboards" : "/bindings";
 
     return (
         <div className="product-page">
             <div className="product-breadcrumbs">
-                <Link to="/catalog">Каталог</Link> /{" "}
+                <Link to="/catalog">{t("product.catalog")}</Link> /{" "}
                 <Link to={categoryLink}>{categoryName}</Link>
             </div>
 
             <div className="product-details">
                 <div className="product-details-image">
-                    <img src={product.image} alt={product.title} />
+                    <img src={product.image} alt={displayTitle} />
                 </div>
 
                 <div className="product-details-info">
                     <p className="product-brand">{product.brand}</p>
-                    <h1 className="product-title">{product.title}</h1>
+                    <h1 className="product-title">{displayTitle}</h1>
                     <p className="product-price">
                         {product.price.toLocaleString("ru-RU")} ₽
                     </p>
 
                     <div className="product-meta">
-                        <p><strong>Категория:</strong> {categoryName}</p>
-                        <p><strong>Бренд:</strong> {product.brand}</p>
-                        <p><strong>Артикул:</strong> #{product.id}</p>
+                        <p><strong>{t("product.category")}:</strong> {categoryName}</p>
+                        <p><strong>{t("product.brand")}:</strong> {product.brand}</p>
+                        <p><strong>{t("product.sku")}:</strong> #{product.id}</p>
                     </div>
+
                     {product.sizes && product.sizes.length > 0 && (
                         <div className="product-sizes">
                             <p className="product-sizes-label">
-                                {product.category === "snowboards" ? "Ростовка (см)" : "Размер"}: <span>{selectedSize}</span>
+                                {product.category === "snowboards" ? t("product.lengthCm") : t("product.size")}: <span>{selectedSize}</span>
                             </p>
                             <div className="product-sizes-grid">
                                 {product.sizes.map((size) => (
@@ -111,7 +118,7 @@ function ProductPage() {
                             className="add-to-cart-btn"
                             onClick={handleAddToCart}
                         >
-                            {isAdded ? "Добавлено" : "В корзину"}
+                            {isAdded ? t("product.added") : t("product.addToCart")}
                         </button>
 
                         <button
@@ -119,26 +126,26 @@ function ProductPage() {
                             className={`product-favorite-text-btn ${favorite ? "active" : ""}`}
                             onClick={handleToggleFavorite}
                         >
-                            {favorite ? "В избранном" : "В избранное"}
+                            {favorite ? t("product.inFavorites") : t("product.toFavorites")}
                         </button>
                     </div>
                 </div>
             </div>
             
-            {(product.description || product.specs) && (
+            {(displayDescription || displaySpecs) && (
                 <div className="product-extra">
-                    {product.description && (
+                    {displayDescription && (
                         <div className="product-section">
-                            <h2 className="product-section-title">О товаре</h2>
-                            <p className="product-description-text">{product.description}</p>
+                            <h2 className="product-section-title">{t("product.about")}</h2>
+                            <p className="product-description-text">{displayDescription}</p>
                         </div>
                     )}
 
-                    {product.specs && product.specs.length > 0 && (
+                    {displaySpecs && displaySpecs.length > 0 && (
                         <div className="product-section">
-                            <h2 className="product-section-title">Характеристики</h2>
+                            <h2 className="product-section-title">{t("product.specs")}</h2>
                             <div className="product-specs-list">
-                                {product.specs.map((spec, index) => (
+                                {displaySpecs.map((spec, index) => (
                                     <div key={index} className="product-spec-row">
                                         <span className="product-spec-label">{spec.label}</span>
                                         <span className="product-spec-value">{spec.value}</span>

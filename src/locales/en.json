@@ -1,0 +1,106 @@
+{
+    "header": {
+        "searchPlaceholder": "Search...",
+        "searchAria": "Search",
+        "favoritesTitle": "Favorites",
+        "loginTitle": "Sign In / Sign Up",
+        "cartTitle": "Cart",
+        "switchLang": "Switch to Russian",
+        "themeToLight": "Switch to light theme",
+        "themeToDark": "Switch to dark theme"
+    },
+    
+    "banner": {
+        "titleLine1": "Specializing in Capita snowboards",
+        "titleLine2": "and Union bindings",
+        "feature1": "Authentic gear",
+        "feature2": "Delivery across Russia"
+    },
+    
+    "home": {
+        "snowboardsTitle": "Snowboards",
+        "snowboardsTextLine1": "Top models",
+        "snowboardsTextLine2": "for every riding style",
+        "bindingsTitle": "Bindings",
+        "bindingsTextLine1": "Reliability and control",
+        "bindingsTextLine2": "in every run",
+        "popularTitle": "Popular products"
+    },
+    
+    "catalog": {
+        "title": "Product Catalog",
+        "searchResults": "Search results for: \"{{query}}\"",
+        "nothingFound": "Nothing was found for your query.",
+        "snowboardsPageTitle": "Snowboards",
+        "bindingsPageTitle": "Bindings"
+    },
+    
+    "product": {
+        "addToCart": "Add to cart",
+        "added": "Added",
+        "addToFavorites": "Add to favorites",
+        "removeFromFavorites": "Remove from favorites",
+        "inFavorites": "In favorites",
+        "toFavorites": "Add to favorites",
+        "notFound": "Product not found",
+        "backToCatalog": "Back to catalog",
+        "catalog": "Catalog",
+        "snowboards": "Snowboards",
+        "bindings": "Bindings",
+        "category": "Category",
+        "brand": "Brand",
+        "sku": "SKU",
+        "lengthCm": "Length (cm)",
+        "size": "Size",
+        "about": "About product",
+        "specs": "Specifications"
+    },
+    
+    "cart": {
+        "title": "Your Cart",
+        "emptyTitle": "Your cart is empty",
+        "emptySubtextBefore": "Go to the ",
+        "emptyLink": "catalog",
+        "emptySubtextAfter": " to choose a snowboard or bindings.",
+        "length": "Length",
+        "size": "Size",
+        "remove": "Remove",
+        "total": "Total:",
+        "checkout": "Checkout",
+        "orderSuccess": "Order placed successfully!"
+    },
+    
+    "favorites": {
+        "title": "Favorite Products",
+        "titleWithCount": "Favorite Products ({{count}})",
+        "emptyTitle": "Your favorites list is empty",
+        "emptySubtext": "Add products to favorites so you don’t lose them.",
+        "goToCatalog": "Go to catalog",
+        "remove": "Remove from favorites"
+    },
+    
+    "auth": {
+        "loginTitle": "Sign In",
+        "registerTitle": "Sign Up",
+        "nameLabel": "Name",
+        "namePlaceholder": "Your name",
+        "emailLabel": "Email",
+        "emailPlaceholder": "example@mail.com",
+        "passwordLabel": "Password",
+        "passwordPlaceholder": "Enter password",
+        "confirmPasswordLabel": "Confirm password",
+        "confirmPasswordPlaceholder": "Confirm password",
+        "loginSubmit": "Sign In",
+        "registerSubmit": "Create Account",
+        "noAccount": "Don't have an account?",
+        "registerLink": "Sign Up",
+        "hasAccount": "Already have an account?",
+        "loginLink": "Sign In",
+        "errorEmpty": "Please fill in all fields.",
+        "errorEmail": "Please enter a valid email address.",
+        "errorPasswordLength": "Password must be at least 6 characters long.",
+        "errorPasswordMatch": "Passwords do not match.",
+        "loginSuccess": "Success",
+        "registerSuccess": "You are registered!"
+    }
+}

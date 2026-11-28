@@ -1,14 +1,17 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { products } from "../data/products";
 import ProductCard from "../components/ProductCard/ProductCard";
 
 function SnowboardsPage() {
-    const snowboards = products.filter ((item) => item.category === "snowboards");
+    const { t } = useTranslation();
+    const snowboards = products.filter((item) => item.category === "snowboards");
+
     return (
         <div className="catalog-page">
-            <h1 className="popular-products-title">Сноуборды</h1>
+            <h1 className="popular-products-title">{t("catalog.snowboardsPageTitle")}</h1>
             <div className="products-grid">
-                {snowboards.map ((product) => (
+                {snowboards.map((product) => (
                     <ProductCard
                         key={product.id}
                         id={product.id}

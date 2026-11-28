@@ -1,11 +1,13 @@
 import React from "react";
 import Banner from "../components/Banner/Banner";
+import { useTranslation } from "react-i18next";
 import CategoryCard from "../components/CategoryCard/CategoryCard";
 import ProductCard from "../components/ProductCard/ProductCard";
 import { products } from "../data/products";
 
 
 function HomePage() {
+    const { t } = useTranslation();
     const popularIds = [1, 3, 11, 19];
     const popularProducts = products.filter ((item) => popularIds.includes(item.id));
     return (
@@ -15,15 +17,15 @@ function HomePage() {
                 <div className="preview-grid">
             
                     <CategoryCard
-                        title="Сноуборды"
-                        text={<>Лучшие модели<br />для каждого стиля катания</>}
+                        title={t("home.snowboardsTitle")}
+                        text={<>{t("home.snowboardsTextLine1")}<br />{t("home.snowboardsTextLine2")}</>}
                         className="card-snowboards"
                         to="/snowboards"
                     />
             
                     <CategoryCard
-                        title="Крепления"
-                        text={<>Надежность и контроль<br />в каждом спуске</>}
+                        title={t("home.bindingsTitle")}
+                        text={<>{t("home.bindingsTextLine1")}<br />{t("home.bindingsTextLine2")}</>}
                         className="card-bindings"
                         to="/bindings"
                     />
@@ -31,7 +33,7 @@ function HomePage() {
             </section>
         
             <section className="popular-products">
-                <h2>Популярные товары</h2>
+                <h2 className="popular-products-title">{t("home.popularTitle")}</h2>
                 <div className="products-grid">
                     {popularProducts.map((product) => (
                         <ProductCard
