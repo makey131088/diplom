@@ -15,7 +15,7 @@ redis_client = redis.Redis(
 )
 
 def create_session (token: str, user_id: int, expire_seconds: int = 86400) -> None:
-    redis.client.setex (f"session:{token}", expire_seconds, str(user_id))
+    redis_client.setex (f"session:{token}", expire_seconds, str(user_id))
 
 def get_session_user_id(token: str) -> int | None:
     user_id = redis_client.get(f"session:{token}")
